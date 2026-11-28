@@ -1,4 +1,4 @@
-import {createState, advance, STEP, RANGE, LIMIT, CENTER_FRACTION, clamp} from './physics.js';
+import {createState, advance, STEP, RANGE, LIMIT, CENTER_FRACTION, clamp} from './physics.js?v=upper-quarter-2';
 const $ = id => document.getElementById(id);
 let state = createState(), mode = 'ready', target = 0, best = 0;
 let drag = null, keys = new Set(), lastFrame = 0, accumulator = 0;
