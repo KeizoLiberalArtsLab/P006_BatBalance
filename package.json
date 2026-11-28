@@ -1,0 +1,1 @@
+{"name":"p006-bat-balance","private":true,"type":"module","scripts":{"test":"node tests/physics.mjs"}}

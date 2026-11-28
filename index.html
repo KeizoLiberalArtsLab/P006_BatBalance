@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="手を左右に動かして、バットを倒さずに支えよう。マウス・タッチで遊べる倒立振子の力学学習アプリ。">
+<title>バットバランスラボ</title><link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header><div class="brandbar"><span class="eyebrow">PHYSICS PLAYGROUND / 06</span><img class="university-logo" src="assets/hokusho-university.png" width="2172" height="724" alt="北翔大学 HOKUSHO UNIVERSITY"></div>
+<h1>バットバランスラボ</h1><p class="lead">手を左右に動かして、バットを立てておこう。</p>
+<p class="intro">手を動かし始めるとタイマーがスタート。バットが鉛直から左右どちらか<strong>40°</strong>傾くまでの時間を測ります。</p></header>
+<div class="game-layout">
+<aside class="score-panel">
+<div class="clock"><span class="label">バランスを保った時間</span><div><strong id="time">0.00</strong><span class="unit">s</span></div></div>
+<div class="stat-row"><span>この端末のベスト</span><strong id="best">—</strong></div>
+<div class="angle-card"><div class="stat-row"><span>バットの傾き</span><strong id="angle">右 2.0°</strong></div><div class="tilt-track"><span class="safe-band"></span><span id="tiltPointer"></span><i></i></div><div class="tilt-labels"><span>左40°</span><span>鉛直</span><span>右40°</span></div></div>
+<button id="reset" type="button">はじめから</button>
+<button id="resume" type="button" hidden>再開する</button>
+<p id="result" class="result" role="status" aria-live="polite">手を左右に動かすと始まります。</p>
+<label class="display-toggle"><input id="showGuide" type="checkbox" checked> 重心・鉛直線を表示</label>
+</aside>
+<section class="stage" aria-label="バットを支える実験">
+<div class="stage-head"><span>手でバットを支えよう</span><div class="stage-info"><span class="stage-time" id="stageTime">0.00 s</span><span id="status" class="badge">準備完了</span></div></div>
+<div id="playfield" tabindex="0" role="group" aria-label="手を左右にドラッグしてバットを支えます。キーボードは左右の矢印キーで操作できます。">
+<svg id="scene" viewBox="0 0 900 550" role="img" aria-labelledby="sceneTitle sceneDesc"><title id="sceneTitle">手の上でバランスをとるバット</title><desc id="sceneDesc">手を左右に動かし、鉛直から40度以内にバットを保ちます。</desc>
+<defs><marker id="gravityHead" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#8259aa"/></marker></defs>
+<path id="ground" stroke="#dbe5e9" stroke-width="2"/>
+<g id="support">
+<g id="guides" fill="none"><path id="vertical" stroke="#9dafb9" stroke-width="1.5" stroke-dasharray="5 7"/><path id="limits" stroke="#d9a55c" stroke-width="1.2" stroke-dasharray="4 7" opacity=".45"/></g>
+<g id="hand"><g transform="scale(-1 1)"><image id="handImage" href="assets/hand.png" x="-84" y="-107" width="238" height="238"/></g></g>
+<g id="bat"><g id="batArt"><image href="assets/bat.png" x="-48" y="-685" width="818" height="771"/></g></g>
+<g id="centerGuide"><circle id="centerOuter" r="8" fill="white" stroke="#203c4d" stroke-width="2"/><circle id="centerInner" r="3" fill="#203c4d"/><text id="centerLabel" class="svg-label">重心</text><path id="gravity" stroke="#8259aa" stroke-width="2.5" marker-end="url(#gravityHead)"/><text id="gravityLabel" class="svg-label purple">重力</text></g>
+<circle r="4.5" fill="#258b7b"/>
+</g>
+<g id="prompt"><rect x="0" y="0" rx="18" width="190" height="36" fill="#edf8f4"/><text x="95" y="23" text-anchor="middle">手をつかんで、左右に動かす</text></g>
+<text id="endLeft" class="svg-small" text-anchor="start">手の移動範囲</text><text id="endRight" class="svg-small" text-anchor="end">左右キーでも操作できます</text>
+</svg>
+<div id="pauseOverlay" hidden><strong>一時停止中</strong><span>「再開する」で続けられます。</span></div>
+</div>
+<div class="caption">マウスでドラッグ ／ スマホはスワイプ。<span>指を離しても計測は続きます。</span></div>
+</section></div>
+<section class="learning"><h2>どうすれば、倒れずに支えられる？</h2><p>バットが傾くと、重力によってさらに倒れる向きのモーメントが生じます。傾いた方向へ手を動かし、バットの下に支点を戻すようにしてみましょう。手の動き出しや止め方によっても、バットの回転が変わります。</p></section>
+<details><summary>操作とモデルについて</summary><div class="details-body"><p>画面の手をドラッグするか、実験エリア内を左右にスワイプして操作します。クリックやタッチだけでは始まらず、左右に動かしたときに計時します。左右キーでも操作できます。端に達したときは、いったん指を離してつかみ直せます。</p><p>初期姿勢は右に2°。鉛直から±40°に達した瞬間を「倒れた」とし、その角度で停止します。タブの切替やウィンドウのフォーカスが外れると一時停止します。ベスト記録はこのブラウザに保存します。</p><p>バットは長さ1.2 mの一様な棒として単純化した倒立振子です。支点は手とともに水平に動き、離れたり滑ったりしないと仮定しています。重力加速度9.81 m/s²、空気抵抗なし。手の移動には速度・加速度の上限を設けています。実際のバットの質量分布や接触状態は再現していません。</p></div></details>
+<footer>力学学習シリーズ / 支点の移動と倒立振子</footer>
+</main><script type="module" src="app.js"></script></body></html>
