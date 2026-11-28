@@ -4,7 +4,11 @@
 
 ## 起動
 
-[バットバランスラボを開く](https://keizoliberalartslab.github.io/P006_BodyImage/)
+**[バットバランスラボを開く](https://keizoliberalartslab.github.io/P006_BatBalance/)**
+
+配布・共有用URL：https://keizoliberalartslab.github.io/P006_BatBalance/
+
+ログインやインストールは不要です。このURLを共有すると、ブラウザで利用できます。
 
 マウスのドラッグ、スマートフォンのスワイプ、左右の矢印キーで操作します。水平移動が始まったときに計時し、バットが鉛直から±40°に達すると停止します。初期傾きは右2°です。「もう一度」で再挑戦できます。
 
