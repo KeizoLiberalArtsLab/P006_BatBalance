@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import {createState,advance,STEP,LIMIT,RANGE} from '../physics.js';
+import {createState,advance,STEP,LIMIT,RANGE,CENTER_FRACTION,CENTER_DISTANCE} from '../physics.js';
+assert.equal(CENTER_FRACTION,0.75);
+assert(Math.abs(CENTER_DISTANCE-0.9)<1e-12);
+assert(Math.abs(advance(createState(),0).omega-9.81*Math.sin(createState().angle)/CENTER_DISTANCE*STEP)<1e-12);
 // An exactly upright, stationary rod remains in equilibrium.
 let upright={...createState(),angle:0};
 for(let i=0;i<2400;i++)upright=advance(upright,0);

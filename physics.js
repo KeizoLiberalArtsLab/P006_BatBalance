@@ -1,3 +1,5 @@
+export const CENTER_FRACTION = 0.75; // Measured from the hand: 1/4 down from the top.
+export const CENTER_DISTANCE = 1.2 * CENTER_FRACTION;
 export const LIMIT = 40 * Math.PI / 180;
 export const STEP = 1 / 240;
 export const RANGE = 1.4;
@@ -6,7 +8,7 @@ export function createState() {
   return { x: 0, v: 0, angle: INITIAL_ANGLE, omega: 0, time: 0, fallen: false };
 }
 export const clamp = (x, low, high) => Math.max(low, Math.min(high, x));
-// Uniform rod of length 1.2 m: I_pivot/(m*r) = 2L/3 = 0.8 m.
+// Point-mass approximation at the center of mass, 0.9 m above the support.
 // Positive angle means leaning right. Accelerating the support right initially rotates the rod leftward.
 export function advance(s, target, dt = STEP) {
   if (s.fallen) return s;
@@ -16,7 +18,7 @@ export function advance(s, target, dt = STEP) {
   let x = s.x + v * dt;
   if (x < -RANGE || x > RANGE) { x = clamp(x, -RANGE, RANGE); v = 0; }
   const a = (v - s.v) / dt;
-  const alpha = (9.81 * Math.sin(s.angle) - a * Math.cos(s.angle)) / 0.8;
+  const alpha = (9.81 * Math.sin(s.angle) - a * Math.cos(s.angle)) / CENTER_DISTANCE;
   const omega = s.omega + alpha * dt;
   const angle = s.angle + omega * dt;
   if (Math.abs(angle) >= LIMIT) {

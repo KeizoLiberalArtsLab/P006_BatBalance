@@ -1,4 +1,4 @@
-import {createState, advance, STEP, RANGE, LIMIT, clamp} from './physics.js';
+import {createState, advance, STEP, RANGE, LIMIT, CENTER_FRACTION, clamp} from './physics.js';
 const $ = id => document.getElementById(id);
 let state = createState(), mode = 'ready', target = 0, best = 0;
 let drag = null, keys = new Set(), lastFrame = 0, accumulator = 0;
@@ -46,7 +46,7 @@ function render() {
   $('bat').setAttribute('transform', `rotate(${angle})`);
   $('batArt').setAttribute('transform', `rotate(-50.4) scale(${batLength / 882})`);
   $('hand').setAttribute('transform', `scale(${Math.min(1,width/440)})`);
-  const cx = batLength * .5 * Math.sin(state.angle), cy = -batLength * .5 * Math.cos(state.angle);
+  const cx = batLength * CENTER_FRACTION * Math.sin(state.angle), cy = -batLength * CENTER_FRACTION * Math.cos(state.angle);
   for(const id of ['centerOuter','centerInner']) {$(id).setAttribute('cx', cx); $(id).setAttribute('cy', cy);}
   $('centerLabel').setAttribute('x',cx+14); $('centerLabel').setAttribute('y',cy-10);
   $('gravity').setAttribute('d',`M${cx} ${cy+10} v52`);
